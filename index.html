@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DC-FEEL-D-MOOD Album Release</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: linear-gradient(120deg, #1e1e2f, #3a3a55);
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    .album-cover img {
+      width: 250px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .album-info {
+      margin: 20px 0;
+    }
+
+    .audio-player {
+      margin: 20px 0;
+    }
+
+    /* 🎨 Graffiti-style Download Button */
+    .download-btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff0057, #ff9800, #00c853);
+      background-size: 300% 300%;
+      animation: graffitiFlow 6s ease infinite;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: transform 0.2s ease;
+    }
+    .download-btn:hover {
+      transform: scale(1.1) rotate(-2deg);
+    }
+    @keyframes graffitiFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .artist-photo img {
+      width: 150px;
+      border-radius: 50%;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      font-size: 0.9em;
+      background: #141421;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🎵 DC-FEEL-D-MOOD</header>
+
+  <main>
+    <!-- Album Cover -->
+    <section class="album-cover">
+      <img src="DC-Feel-D-Mood.png" alt="Album Cover">
+    </section>
+
+    <!-- Album Info -->
+    <section class="album-info">
+      <h2>DC-FEEL-D-MOOD</h2>
+      <p>By Unuakhalu Goodnews</p>
+      <p>Released: August 17, 2025</p>
+    </section>
+
+    <!-- Audio Player -->
+    <section class="audio-player">
+      <audio controls>
+        <source src="DC-Feel-D-Mood.mp3" type="audio/mpeg">
+        <video src="Download (1).mp4"></video>
+        Your browser does not support the audio element.
+      </audio>
+    </section>
+
+    <!-- Styled Download Button -->
+    <section>
+      <a href="DC-Feel-D-Mood.mp3" download class="download-btn">⬇ Download mp3</a>
+      <a href="Download (4).mp4" download class="download-btn">⬇ Download mp4</a>
+    </section>
+
+    <!-- Artist Photo -->
+    <section class="artist-photo">
+      <img src="" alt="Artist Photo">
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Unuakhalu Goodnews. All rights reserved.
+  </footer>
+
+</body>
+</html>
