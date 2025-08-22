@@ -1,112 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DC-FEEL-D-MOOD Album Release</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Music Website</title>
   <style>
+    :root {
+      --brand:#7c5cff;
+      --bg:#0e0f14;
+      --panel:#161a29;
+      --muted:#bbb;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Poppins', sans-serif;
       margin: 0;
-      padding: 0;
-      text-align: center;
-      background: linear-gradient(120deg, #1e1e2f, #3a3a55);
-      color: white;
-    }
-
-    header {
-      padding: 20px;
-      font-size: 1.8em;
-      font-weight: bold;
-    }
-
-    .album-cover img {
-      width: 250px;
-      border-radius: 12px;
-      margin-top: 20px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    }
-
-    .album-info {
-      margin: 20px 0;
-    }
-
-    .audio-player {
-      margin: 20px 0;
-    }
-
-    /* 🎨 Graffiti-style Download Button */
-    .download-btn {
-      display: inline-block;
-      padding: 14px 28px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
       color: #fff;
-      background: linear-gradient(135deg, #ff0057, #ff9800, #00c853);
-      background-size: 300% 300%;
-      animation: graffitiFlow 6s ease infinite;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      transition: transform 0.2s ease;
-    }
-    .download-btn:hover {
-      transform: scale(1.1) rotate(-2deg);
-    }
-    @keyframes graffitiFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+      scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
-    .artist-photo img {
-      width: 150px;
-      border-radius: 50%;
-      margin-top: 20px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #141824cc;
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
+    .logo { font-weight: 900; letter-spacing: .5px; }
+    nav a, nav button {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+      position: relative;
+      transition: color .3s ease, background .3s ease, box-shadow .3s ease, transform .2s ease;
+      border: none;
+      background: transparent;
+    }
+    nav a:hover { color: var(--brand); }
+    nav a.active::after {
+      content: '';
+      position: absolute; bottom: -6px; left: 0; right: 0; height: 3px;
+      background: var(--brand); border-radius: 2px; box-shadow: 0 0 10px var(--brand);
+    }
+    .listen-btn {
+      background: var(--brand);
+      padding: 8px 14px; border-radius: 8px; font-weight: 800;
+    }
+    .listen-btn:hover { background: #6042d6; }
+    .music-toggle { background:#ff5c5c; padding:8px 14px; border-radius:8px; font-weight:800; cursor:pointer; }
+    .music-toggle:hover{ background:#d94343; }
+    .music-toggle.playing { animation:pulse 1.5s infinite; box-shadow:0 0 15px #ff5c5c; }
+    @keyframes pulse { 0%{box-shadow:0 0 5px #ff5c5c;} 50%{box-shadow:0 0 20px #ff5c5c;} 100%{box-shadow:0 0 5px #ff5c5c;} }
 
-    footer {
-      margin-top: 40px;
-      padding: 15px;
-      font-size: 0.9em;
-      background: #141421;
+    /* SECTIONS */
+    section, header {
+      padding: 80px 20px; max-width: 1000px; margin: auto;
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    section.show, header.show { opacity: 1; transform: translateY(0); }
+
+    /* HERO / PARALLAX */
+    header {
+      text-align: center;
+      padding: 120px 20px;
+      background: url('header-bg.jpg') no-repeat center / cover;
+      background-attachment: fixed;
+      position: relative; color: #fff; overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0; background: rgba(14,15,20,.6); z-index: 1;
+    }
+    header > * { position: relative; z-index: 2; }
+    header h1 { font-size: clamp(2rem, 3.4vw + 1rem, 3.2rem); margin: 0 0 10px; }
+    header p { color:#ddd; font-size: 1.15rem; margin: 0 0 24px; }
+
+    /* ALBUM CARD */
+    .album-card {
+      display: inline-block; background: var(--panel); border-radius: 20px; padding: 22px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.6);
+      transition: transform .3s ease, box-shadow .3s ease, filter .2s ease;
+      text-align: center; will-change: transform;
+    }
+    .album-card:hover { transform: translateY(-8px); box-shadow: 0 12px 35px rgba(124,92,255,.5); }
+    .album-card img { width: 260px; border-radius: 15px; margin-bottom: 16px; display:block; }
+    .download-btn { display:inline-block; margin-top:12px; padding:10px 16px; background:var(--brand); color:#fff; border-radius:8px; text-decoration:none; font-weight:800; }
+    .download-btn:hover { background:#6042d6; }
+
+    /* TRACKS GRID */
+    .tracks { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
+    .track { background: var(--panel); padding:20px; border-radius:20px; box-shadow:0 6px 18px rgba(0,0,0,.5); transition: transform .3s ease, box-shadow .3s ease, filter .2s ease; text-align:center; will-change: transform; }
+    .track:hover { transform: translateY(-6px); box-shadow:0 12px 28px rgba(124,92,255,.4); }
+    .track img { width:120px; height:120px; border-radius:15px; margin-bottom:15px; box-shadow:0 4px 15px rgba(0,0,0,.5); object-fit:cover; }
+
+    /* CONTACT */
+    .contact-form input, .contact-form textarea { width:100%; padding:12px; margin:8px 0; border-radius:8px; border:none; background:#0f132a; color:#fff; }
+    .contact-form button { background:var(--brand); color:#fff; border:none; padding:12px 20px; border-radius:8px; font-weight:800; cursor:pointer; }
+
+    /* FOOTER */
+    footer { text-align:center; padding:20px; background:#141824; margin-top:50px; font-size:.95rem; color: var(--muted); }
+
+    /* FLOATING MUSIC NOTES */
+    .note { position: absolute; font-size: 24px; opacity:.85; z-index:0; animation: floatNotes 10s linear infinite; filter: drop-shadow(0 0 0 rgba(124,92,255,0)); }
+    @keyframes floatNotes { 0%{ transform: translateY(100vh) scale(1); opacity:0; } 20%{opacity:1;} 100%{ transform: translateY(-10vh) scale(1.5); opacity:0; } }
+
+    /* BEAT-REACTIVE STATES */
+    .beat-kick {
+      transform: translateY(-4px) scale(1.04) !important;
+      filter: drop-shadow(0 0 16px rgba(124,92,255,.65));
+    }
+    .note.beat-pop {
+      transform: translateY(var(--noteY, 0)) scale(1.6) !important;
+      filter: drop-shadow(0 0 16px rgba(255,255,255,.75));
     }
   </style>
 </head>
 <body>
+  <!-- Background music (autoplay/loop as requested) -->
+  <audio id="bg-music" autoplay loop>
+    <source src="tc.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
 
-  <header>🎵 DC-FEEL-D-MOOD</header>
+  <nav>
+    <div class="logo">MyMusic</div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#contact">Contact</a>
+      <a href="#tracks" class="listen-btn">▶ Listen Now</a>
+      <button class="music-toggle playing" id="music-toggle">🔊 Music On</button>
+    </div>
+  </nav>
 
-  <main>
-    <!-- Album Cover -->
-    <section class="album-cover">
-      <img src="DC-Feel-D-Mood.png" alt="Album Cover">
-    </section>
-
-    <!-- Album Info -->
-    <section class="album-info">
-      <h2>DC-FEEL-D-MOOD</h2>
-      <p>By Unuakhalu Goodnews</p>
-      <p>Released: August 17, 2025</p>
-    </section>
-
-    <!-- Audio Player -->
-    <section class="audio-player">
+  <header id="home">
+    <h1>Welcome to My Music World</h1>
+    <p>Experience beats, rhythms, and soulful vibes.</p>
+    <div class="album-card beatable" id="album-card">
+      <img src="DC-Feel-D-Mood.png" alt="Album Cover" />
       <audio controls>
-        <source src="DC-Feel-D-Mood.mp3" type="audio/mpeg">
-        <video src="Download (1).mp4"></video>
+        <source src="DC-Feel-D-Mood.mp3" type="audio/mpeg" />
         Your browser does not support the audio element.
       </audio>
-    </section>
+      <a class="download-btn" href="DC-Feel-D-Mood.mp3" download>⬇ Download</a>
+    </div>
+  </header>
 
-    <!-- Styled Download Button -->
-    <section>
-      <a href="DC-Feel-D-Mood.mp3" download class="download-btn">⬇ Download mp3</a>
-      <a href="Download (4).mp4" download class="download-btn">⬇ Download mp4</a>
-    </section>
+  <section id="about">
+    <h2>About</h2>
+    <p>This is a space for music lovers. We create, mix, and share tracks that inspire and connect people worldwide.</p>
+  </section>
+
+  <section id="tracks">
+    <h2>Tracks</h2>
+    <div class="tracks">
+      <div class="track beatable">
+        <img src="DC-Feel-D-Mood.png" alt="Track One Cover" />
+        <h3>Track One</h3>
+        <audio controls>
+          <source src="DC-Feel-D-Mood.mp3" type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+        <a class="download-btn" href="DC-Feel-D-Mood.mp3" download>⬇ Download</a>
+      </div>
+      <div class="track beatable">
+        <img src="DC-Feel-D-Mood.png" alt="Track Two Cover" />
+        <h3>Track Two</h3>
+        <audio controls>
+          <source src="DC-Feel-D-Mood.mp3" type="audio/mpeg" />
+        </audio>
+        <a class="download-btn" href="DC-Feel-D-Mood.mp3" download>⬇ Download</a>
+      </div>
+      <div class="track beatable">
+        <img src="DC-Feel-D-Mood.png" alt="Track Three Cover" />
+        <h3>Track Three</h3>
+        <audio controls>
+          <source src="DC-Feel-D-Mood.mp3" type="audio/mpeg" />
+        </audio>
+        <a class="download-btn" href="DC-Feel-D-Mood.mp3" download>⬇ Download</a>
+      </div>
+    </div>
+  </section>
 
     <!-- Artist Photo -->
     <section class="artist-photo">
@@ -115,8 +200,146 @@
   </main>
 
   <footer>
-    © 2025 Unuakhalu Goodnews. All rights reserved.
+    <p>© <span id="year"></span> MyMusic. All rights reserved.</p>
   </footer>
 
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Active link highlight on scroll
+    const sections = document.querySelectorAll('section, header');
+    const navLinks = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+      });
+    });
+
+    // Reveal on scroll
+    const faders = document.querySelectorAll('section, header');
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .2, rootMargin: '0px 0px -50px 0px' });
+    faders.forEach(el => appearOnScroll.observe(el));
+
+    // Floating music notes
+    function createNote(){
+      const note = document.createElement('div');
+      note.className = 'note';
+      note.textContent = Math.random() > .5 ? '🎵' : '🎶';
+      note.style.left = Math.random()*100 + 'vw';
+      note.style.fontSize = (16 + Math.random()*30) + 'px';
+      const colors=['#7c5cff','#ff5cf0','#5cffe0','#ffd35c','#ff5c5c'];
+      note.style.color = colors[Math.floor(Math.random()*colors.length)];
+      note.style.animationDuration = (6 + Math.random()*6) + 's';
+      document.body.appendChild(note);
+      // store random Y offset to keep transform additive
+      note.style.setProperty('--noteY', (Math.random()*100) + 'vh');
+      setTimeout(()=>note.remove(), 12000);
+    }
+    setInterval(createNote, 1200);
+
+    // Music toggle
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    function setToggleState(){
+      if(bgMusic.paused){
+        musicToggle.textContent = '🔇 Music Off';
+        musicToggle.style.background = '#555';
+        musicToggle.classList.remove('playing');
+      } else {
+        musicToggle.textContent = '🔊 Music On';
+        musicToggle.style.background = '#ff5c5c';
+        musicToggle.classList.add('playing');
+      }
+    }
+    musicToggle.addEventListener('click', ()=>{ if(bgMusic.paused){ bgMusic.play(); } else { bgMusic.pause(); } setToggleState(); });
+
+    // Web Audio API: Beat reactive visuals
+    let ctx, src, analyser, dataArray;
+    let lastBeat = 0; // ms
+    let beatHold = 120; // minimum ms between beats
+    let decay = 0.98; // energy falloff
+    let energy = 0;
+
+    function initAudioGraph(){
+      if(ctx) return;
+      try{
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        src = ctx.createMediaElementSource(bgMusic);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024; // resolution
+        const bufferLen = analyser.frequencyBinCount; // 512
+        dataArray = new Uint8Array(bufferLen);
+        src.connect(analyser);
+        analyser.connect(ctx.destination);
+      }catch(e){ console.warn('Web Audio init failed', e); }
+    }
+
+    // Ensure AudioContext can start on user gesture if browser blocks autoplay
+    ['click','touchstart','keydown'].forEach(evt => {
+      window.addEventListener(evt, () => { if(ctx && ctx.state !== 'running'){ ctx.resume(); } else { initAudioGraph(); } }, { once:false });
+    });
+
+    // Also init when music starts
+    bgMusic.addEventListener('play', ()=>{ initAudioGraph(); setToggleState(); });
+    bgMusic.addEventListener('pause', ()=> setToggleState());
+    setToggleState();
+
+    const beatables = document.querySelectorAll('.beatable');
+
+    function tick(){
+      if(analyser && dataArray){
+        analyser.getByteFrequencyData(dataArray);
+        // Focus on low-frequency energy (bass): bins 2..20 roughly ~ 40-400Hz depending on fftSize/sampleRate
+        let lowSum = 0, bins = 20;
+        for(let i=2;i<bins;i++){ lowSum += dataArray[i]; }
+        const lowAvg = lowSum / (bins-2);
+        // Smooth energy envelope
+        energy = Math.max(lowAvg, energy*decay);
+        // Dynamic threshold
+        const threshold = 90; // tune for your track (80-110 typical)
+        const now = performance.now();
+        if(lowAvg > threshold && (now - lastBeat) > beatHold){
+          lastBeat = now;
+          // POP notes
+          document.querySelectorAll('.note').forEach(n => {
+            n.classList.add('beat-pop');
+            setTimeout(()=> n.classList.remove('beat-pop'), 180);
+          });
+          // KICK cards
+          beatables.forEach(el => {
+            el.classList.add('beat-kick');
+            setTimeout(()=> el.classList.remove('beat-kick'), 160);
+          });
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://goodnews191.app.n8n.cloud/webhook/6de1c6d9-b34e-48b1-8a4b-eeb4a14a7bc3/chat'
+	});
+</script>
+</script>
 </body>
 </html>
